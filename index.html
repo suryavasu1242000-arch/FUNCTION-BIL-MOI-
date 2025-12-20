@@ -1,62 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Billing Software</title>
+    <meta charset="UTF-8">
+    <title>SST Billing Software</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="container">
-    <h2>Billing Software</h2>
+    <h2>FUNCTION BILLING SOFTWARE</h2>
 
     <input type="text" id="place" placeholder="Place">
     <select id="district">
-    <option value="">Select District</option>
-    <option>Ariyalur</option>
-    <option>Chengalpattu</option>
-    <option>Chennai</option>
-    <option>Coimbatore</option>
-    <option>Cuddalore</option>
-    <option>Dharmapuri</option>
-    <option>Dindigul</option>
-    <option>Erode</option>
-    <option>Kallakurichi</option>
-    <option>Kanchipuram</option>
-    <option>Kanyakumari</option>
-    <option>Karur</option>
-    <option>Krishnagiri</option>
-    <option>Madurai</option>
-    <option>Mayiladuthurai</option>
-    <option>Nagapattinam</option>
-    <option>Namakkal</option>
-    <option>Nilgiris</option>
-    <option>Perambalur</option>
-    <option>Pudukkottai</option>
-    <option>Ramanathapuram</option>
-    <option>Ranipet</option>
-    <option>Salem</option>
-    <option>Sivaganga</option>
-    <option>Tenkasi</option>
-    <option>Thanjavur</option>
-    <option>Theni</option>
-    <option>Thoothukudi</option>
-    <option>Tiruchirappalli</option>
-    <option>Tirunelveli</option>
-    <option>Tirupathur</option>
-    <option>Tiruppur</option>
-    <option>Tiruvallur</option>
-    <option>Tiruvannamalai</option>
-    <option>Tiruvarur</option>
-    <option>Vellore</option>
-    <option>Viluppuram</option>
-    <option>Virudhunagar</option>
-</select>
+        <option value="">Select District</option>
+        <option>Ariyalur</option>
+        <option>Chengalpattu</option>
+        <option>Chennai</option>
+        <option>Coimbatore</option>
+        <option>Cuddalore</option>
+        <option>Dharmapuri</option>
+        <option>Dindigul</option>
+        <option>Erode</option>
+        <option>Kallakurichi</option>
+        <option>Kanchipuram</option>
+        <option>Kanyakumari</option>
+        <option>Karur</option>
+        <option>Krishnagiri</option>
+        <option>Madurai</option>
+        <option>Mayiladuthurai</option>
+        <option>Nagapattinam</option>
+        <option>Namakkal</option>
+        <option>Nilgiris</option>
+        <option>Perambalur</option>
+        <option>Pudukkottai</option>
+        <option>Ramanathapuram</option>
+        <option>Ranipet</option>
+        <option>Salem</option>
+        <option>Sivaganga</option>
+        <option>Tenkasi</option>
+        <option>Thanjavur</option>
+        <option>Theni</option>
+        <option>Thoothukudi</option>
+        <option>Tiruchirappalli</option>
+        <option>Tirunelveli</option>
+        <option>Tirupathur</option>
+        <option>Tiruppur</option>
+        <option>Tiruvallur</option>
+        <option>Tiruvannamalai</option>
+        <option>Tiruvarur</option>
+        <option>Vellore</option>
+        <option>Viluppuram</option>
+        <option>Virudhunagar</option>
+    </select>
 
-    <input type="text" id="name" placeholder="Customer Name">
+    <input type="text" id="name" placeholder="Name">
     <input type="number" id="amount" placeholder="Amount">
+    <input type="text" id="Things" placeholder="Things">
 
     <button onclick="addEntry()">Add Entry</button>
-    <button onclick="downloadExcel()">Download Excel Report</button>
+    <button onclick="downloadExcel()" class="download-btn">Download Excel Report</button>
+    <button onclick="clearAll()" class="delete-btn">Clear All Data</button>
+    <button onclick="printThermalBill()" class="print-btn">Print Thermal Bill</button>
+
 
     <h3>Total Amount: ₹ <span id="total">0</span></h3>
 
@@ -65,10 +69,13 @@
             <tr>
                 <th>Bill No</th>
                 <th>Date</th>
+                <th>Time</th>
                 <th>Place</th>
                 <th>District</th>
                 <th>Name</th>
                 <th>Amount</th>
+                <th>Things</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody id="tableBody"></tbody>
